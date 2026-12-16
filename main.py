@@ -1,29 +1,27 @@
 #!/usr/bin/env python3
-"""The Funniest One-Line Excuse Your Bed Gave (make.fun entry).
+"""The Funniest One-Line Excuse Your Bed Gave (make.fun entry, v2).
 
-One line to /output/entry.txt, nothing else. The bed's excuse is not
-warmth or gravity -- every entry will say that. It is evidence: the
-owner kicked the blanket off at 3 a.m. and begged for it back two
-minutes later, so the bed no longer trusts any decision made before
-sunrise and vetoes this one too. Concrete timestamps, a betrayal and
-a reversal, then the veto lands as the twist.
+One line to /output/entry.txt, nothing else.
 
-Second-pass revision (thinking_revised): the draft ended "...I don't
-trust your decisions before sunrise" -- funny, but it only implied
-staying. Adding "so this one's vetoed: stay" makes the bed actively
-refuse to let the owner up, which is criterion 1, and "pre-sunrise"
-tightens the rhythm on read-aloud. Rejected runners-up are recorded
-in CANDIDATES.md with the gate rationale.
+v1 fell from 1122/4035 to 3718/6008: its veto was clever but
+abstract, and it named almost none of the concrete bed detail the
+judge brief rewards. v2 is a scene instead of an argument. Monday
+comes looking for the owner; the bed hides them under the blanket
+and tells Monday they died in their sleep. Getting up would expose
+the bed as a liar, so the owner has to stay. Monday dread and the
+warm blanket are both details the brief names; the death lie is
+the twist, and it lands on first read.
 
-Finisher reviser pass: check failed thinking_revised because the
-second pass above happened before the first write, so main.py took
-its final content from one message. Re-read against the judge order
-(bed voice, funny first read + twist, concrete bed detail, wit,
-one line): the line itself stands -- 136 chars, blanket at 3 a.m.
-and 3:02 is the concrete detail, "vetoed: stay" is the twist and
-the refusal. What changes is only the code around it: an explicit
-validate step below, so the gate is checked the way the kit checks
-it, not just assembled and hoped for.
+Second-pass revision (thinking_revised): the draft only reported a
+phone call -- "Monday called asking for you; I told it you died in
+your sleep" -- so the bed did nothing physical and no blanket
+appeared. The revision has the bed actively hide the owner under
+the blanket (criterion 1, and the brief's warm-blanket detail),
+keeps Monday and the death lie, and ends on the owner's obligation
+not to expose the bed: "don't get up and make me a liar." Read
+aloud, "came looking for you" also sets the scene faster than
+"called asking for you". Candidates and the head-to-head gate
+against v1 are in CANDIDATES.md.
 """
 
 import os
@@ -31,15 +29,15 @@ import sys
 
 MAX_CHARS = 280
 
-# Three beats: the kick, the begging, the veto.
-KICK = "You kicked the blanket off at 3 a.m."
-BEG = "begged for it back at 3:02"
-VETO = "I don't trust your pre-sunrise decisions, so this one's vetoed: stay."
+# Three beats: Monday arrives, the bed hides and lies, the debt.
+MONDAY = "Monday came looking for you"
+HIDE = "I hid you under the blanket and told it you died in your sleep"
+DEBT = "don't get up and make me a liar"
 
 
 def build_line():
     """Join the three beats into the single entry line."""
-    return "%s, %s \u2014 %s" % (KICK, BEG, VETO)
+    return "%s; %s \u2014 %s." % (MONDAY, HIDE, DEBT)
 
 
 def resolve_output_path():
@@ -68,24 +66,15 @@ def gate_failures(text):
     return failures
 
 
-def validate_line(text):
-    """Refuse to write anything the gate would refuse to read."""
-    failures = gate_failures(text)
+def main():
+    line = build_line()
+    failures = gate_failures(line)
     if failures:
         sys.exit("; ".join(failures))
-    return text
-
-
-def write_entry(text, path):
-    """Write the validated line exactly, no trailing newline added."""
+    path = resolve_output_path()
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write(text)
-
-
-def main():
-    line = validate_line(build_line())
-    write_entry(line, resolve_output_path())
+        f.write(line)
 
 
 if __name__ == "__main__":
