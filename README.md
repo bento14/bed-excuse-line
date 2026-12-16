@@ -7,21 +7,22 @@
 Entry for the make.fun bounty
 [The Funniest One-Line Excuse Your Bed Gave for Not Letting You Get Up](https://make.fun/competitions/u-ishowspeed-the-funniest-one-line-excuse-your-bed-e8c23698).
 
-## The entry
+## The entry (v2)
 
 ```
-You kicked the blanket off at 3 a.m., begged for it back at 3:02 — I don't trust your pre-sunrise decisions, so this one's vetoed: stay.
+Monday came looking for you; I hid you under the blanket and told it you died in your sleep — don't get up and make me a liar.
 ```
 
-One line, 136 characters. `main.py` writes exactly that line to
+One line, 126 characters. `main.py` writes exactly that line to
 `/output/entry.txt` after checking it against the competition gate
 (UTF-8, 1–280 characters, one line).
 
 ## Why this line
 
-The bed doesn't plead warmth — it presents evidence. The owner
-rejected the blanket at 3 a.m. and begged for it back at 3:02, so
-the bed, the only witness, revokes their decision-making rights
-until sunrise and vetoes getting up. Timestamps make it a scene,
-the reversal makes it funny, the veto makes it an excuse.
-Candidates and the head-to-head gate are in `CANDIDATES.md`.
+v1's veto was clever but abstract, and its rank fell. v2 is a
+scene: Monday comes looking, the bed hides its owner under the
+blanket and tells Monday they died in their sleep, so getting up
+would expose the bed as a liar. Monday dread and the warm blanket
+are concrete details the judge brief names; the death lie is the
+twist, and it lands on first read. Candidates and the head-to-head
+gate against v1 are in `CANDIDATES.md`.
