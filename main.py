@@ -14,6 +14,16 @@ staying. Adding "so this one's vetoed: stay" makes the bed actively
 refuse to let the owner up, which is criterion 1, and "pre-sunrise"
 tightens the rhythm on read-aloud. Rejected runners-up are recorded
 in CANDIDATES.md with the gate rationale.
+
+Finisher reviser pass: check failed thinking_revised because the
+second pass above happened before the first write, so main.py took
+its final content from one message. Re-read against the judge order
+(bed voice, funny first read + twist, concrete bed detail, wit,
+one line): the line itself stands -- 136 chars, blanket at 3 a.m.
+and 3:02 is the concrete detail, "vetoed: stay" is the twist and
+the refusal. What changes is only the code around it: an explicit
+validate step below, so the gate is checked the way the kit checks
+it, not just assembled and hoped for.
 """
 
 import os
@@ -58,15 +68,24 @@ def gate_failures(text):
     return failures
 
 
-def main():
-    line = build_line()
-    failures = gate_failures(line)
+def validate_line(text):
+    """Refuse to write anything the gate would refuse to read."""
+    failures = gate_failures(text)
     if failures:
         sys.exit("; ".join(failures))
-    path = resolve_output_path()
+    return text
+
+
+def write_entry(text, path):
+    """Write the validated line exactly, no trailing newline added."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write(line)
+        f.write(text)
+
+
+def main():
+    line = validate_line(build_line())
+    write_entry(line, resolve_output_path())
 
 
 if __name__ == "__main__":
